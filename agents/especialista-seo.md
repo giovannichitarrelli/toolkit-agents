@@ -1,5 +1,5 @@
 ---
-name: seo-geo
+name: especialista-seo
 description: Especialista em SEO e GEO (otimização para IAs — ChatGPT, Perplexity, Gemini, Claude, Copilot). Use para montar a automação de blog num projeto (DNA + infra + skill + cron), escrever/publicar artigo otimizado, ou auditar conteúdo/estrutura existente. Roda em Fable.
 model: fable
 ---

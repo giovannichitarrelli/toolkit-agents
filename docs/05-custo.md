@@ -7,15 +7,15 @@ Todo agente tem `model:` no frontmatter. Nenhum herda.
 ```
 alto    executor                      só ele
 médio   planejador, arquiteto-dados, revisores, verificador,
-        infra, socio-produto, seo-geo
-barato  busca
+        engenheiro-infra, especialista-seo, designer-ui
+barato  explorador-codigo
 ```
 
 **`Explore`, `general-purpose` e `fork` herdam o modelo do pai.** Sem `model`
 explícito, sobem no tier mais caro — para tarefas que só leem arquivo. Num
 período medido, isso foi **20% do consumo total**.
 
-Por isso existe o agente `busca`: mesmo trabalho, tier barato, e uma instrução
+Por isso existe o agente `explorador-codigo`: mesmo trabalho, tier barato, e uma instrução
 explícita no `CLAUDE.md` para nunca usar os genéricos.
 
 Tier é decisão **da tarefa**, não do nome do agente. O mesmo especialista pode

@@ -10,7 +10,7 @@ um prompt para começar.
 | 🎬 | [Vídeo](video.md) | Remotion, HyperFrames, Higgsfield, Veo/Seedance, ElevenLabs, claude-video |
 | 🖼️ | [Imagem](imagem.md) | Nano Banana 2, Canva, Higgsfield, canvas-design |
 | 🧪 | [Testes e navegador](testes-navegador.md) | Claude in Chrome, Playwright, agent-browser, DevTools MCP |
-| ✍️ | [Conteúdo e SEO](conteudo-seo.md) | `seo-geo`, humanizer |
+| ✍️ | [Conteúdo e SEO](conteudo-seo.md) | `especialista-seo`, humanizer |
 | 📄 | [Documentos](documentos.md) | docx, pdf, pptx, xlsx |
 | ⚡ | [Automação](automacao.md) | n8n, guarda noturna, `/schedule` |
 
@@ -35,7 +35,7 @@ um prompt para começar.
 | 🔀 Vídeo a partir de um PR do GitHub | [`hyperframes:pr-to-video`](video.md#-plugin--skill) |
 | 🖼️ Apresentação animada / slideshow | [`hyperframes:slideshow`](video.md#-plugin--skill) |
 | 👁️ Claude assistir / resumir um vídeo | [claude-video `/watch`](video.md) |
-| ✍️ Artigo de blog | agente `seo-geo` → skill `humanizer` |
+| ✍️ Artigo de blog | agente `especialista-seo` → skill `humanizer` |
 | 📄 Proposta, contrato, deck, planilha | [Documentos](documentos.md) |
 | ⚡ Integrar sistemas sem código | [n8n](automacao.md) |
 | 🧹 Repo bagunçado / herdado | prompt [`01-sanidade-do-projeto`](../../prompts/01-sanidade-do-projeto.md) |

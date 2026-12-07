@@ -93,7 +93,7 @@ sessão. Passo a passo em [📦 Instalação](docs/01-instalacao.md).
 | 🖥️ Tela ou landing | [🎨 Design e UI](docs/nichos/design-ui.md) |
 | 🎬 Vídeo | [🎬 Vídeo](docs/nichos/video.md) |
 | 🖼️ Imagem, post, carrossel | [🖼️ Imagem](docs/nichos/imagem.md) |
-| ✍️ Artigo de blog | `seo-geo` → `humanizer` |
+| ✍️ Artigo de blog | `especialista-seo` → `humanizer` |
 
 Tabela completa em [🧭 Nichos](docs/nichos/README.md#-preciso-de--faça-isto).
 
@@ -138,10 +138,10 @@ O passo 🗄️ só entra quando a tarefa toca banco. O 🧪 nunca é opcional �
 | 🔍 | `revisor-codigo` | médio | Bug, furo de fluxo, drift de contrato, hardcode |
 | 🛡️ | `revisor-seguranca` | médio | Auditoria antes de publicar |
 | 🧪 | `verificador` | médio | **Executa** o fluxo e volta com prova. Fecha a tarefa |
-| 🏗️ | `infra` | médio | Capacidade e custo: memória, CPU, quotas, plano × config, pico, teste de carga. Recomenda com gatilho, qualidade primeiro |
-| 🤝 | `socio-produto` | médio | Pressiona a ideia antes de virar código |
-| 🔎 | `seo-geo` | médio | SEO e otimização para assistentes de IA |
-| 🐕 | `busca` | **barato** | Localiza código. Substitui `Explore` e `general-purpose` |
+| 🎨 | `designer-ui` | médio | Spec de tela antes do executor: tokens, estados, motion, acessibilidade, referência real (21st.dev) |
+| 🏗️ | `engenheiro-infra` | médio | Capacidade e custo: memória, CPU, quotas, plano × config, pico, teste de carga. Recomenda com gatilho, qualidade primeiro |
+| 🔎 | `especialista-seo` | médio | SEO e otimização para assistentes de IA |
+| 🐕 | `explorador-codigo` | **barato** | Localiza código. Substitui `Explore` e `general-purpose` |
 
 > [!TIP]
 > Adapte o elenco aos **seus** domínios. Agente para domínio que você não tem é
@@ -154,7 +154,6 @@ O passo 🗄️ só entra quando a tarefa toca banco. O 🧪 nunca é opcional �
 | 🌊 | `ondas-paralelas` | Plano em ondas: `Files:`/`Depends-on:`, arquivos disjuntos, e **implementador nunca commita** |
 | 🧪 | `provas-de-regressao` | A prova do verificador vira script re-rodável; pega regressão antes de provar coisa nova |
 | 🚦 | `quality-gates` | Gates de lint com severidade decidida pela contagem real de violações |
-| 🎬 | `video-marca` | Vídeo de marca a partir de um brief com variáveis: 4 formatos (motion de UI, historinha com personagens, texto narrado, explicativo) e narração. Produz pelo [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) |
 
 ## <a id="o-guarda-noturna"></a>🌙 O guarda noturna
 
@@ -181,7 +180,7 @@ quando usar cada peça, instalação e um prompt para começar.
 | 🎬 | [Vídeo](docs/nichos/video.md) | Remotion · HyperFrames · claude-video · Higgsfield · Veo/Seedance · ElevenLabs |
 | 🖼️ | [Imagem](docs/nichos/imagem.md) | Nano Banana 2 · Canva · Higgsfield |
 | 🧪 | [Testes e navegador](docs/nichos/testes-navegador.md) | Claude in Chrome · Playwright · agent-browser · DevTools MCP |
-| ✍️ | [Conteúdo e SEO](docs/nichos/conteudo-seo.md) | `seo-geo` · humanizer |
+| ✍️ | [Conteúdo e SEO](docs/nichos/conteudo-seo.md) | `especialista-seo` · humanizer |
 | 📄 | [Documentos](docs/nichos/documentos.md) | docx · pdf · pptx · xlsx |
 | ⚡ | [Automação](docs/nichos/automacao.md) | n8n · guarda noturna · `/schedule` |
 

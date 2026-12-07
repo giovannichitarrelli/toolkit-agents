@@ -1,5 +1,5 @@
 ---
-name: infra
+name: engenheiro-infra
 description: Engenheiro de capacidade e custo de infraestrutura (Supabase, Vercel, push, e-mail, observabilidade). Use antes de campanha ou lançamento, quando abrir alerta de quota/memória/swap, depois de mudança que mexe em caminho quente (Home, feed, push), ao decidir tamanho de máquina ou plano pago, e na revisão mensal de custo. Roda em Fable. Mede, diagnostica e recomenda com número — não aplica migration, não muda plano nem compute.
 model: fable
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__supabase__execute_sql, mcp__supabase__get_advisors, mcp__supabase__query_logs, mcp__supabase__list_edge_functions, mcp__supabase__search_docs

@@ -23,9 +23,9 @@ conselho, conteúdo — roda num tier intermediário. Busca roda no barato.
 | `revisor-codigo` | médio | Bug, furo de fluxo, drift de contrato, UI fora do design system, número hardcoded |
 | `revisor-seguranca` | médio | Audita antes de commit/deploy |
 | `verificador` | médio | **Executa** o fluxo e volta com prova. Não lê código: roda. Fecha a tarefa |
-| `infra` | médio | Capacidade e custo de infraestrutura. Entra antes de campanha/lançamento, em alerta de quota/memória e na revisão mensal. Qualidade primeiro; mede e recomenda com gatilho, não aplica |
-| `socio-produto` | médio | Pressiona ideia/decisão de negócio como sócio |
-| `busca` | **barato** | Localiza código/arquivo/símbolo. Substitui `Explore` e `general-purpose` |
+| `engenheiro-infra` | médio | Capacidade e custo de infraestrutura. Entra antes de campanha/lançamento, em alerta de quota/memória e na revisão mensal. Qualidade primeiro; mede e recomenda com gatilho, não aplica |
+| `designer-ui` | médio | Spec de tela (tokens, estados, motion, acessibilidade) antes do executor |
+| `explorador-codigo` | **barato** | Localiza código/arquivo/símbolo. Substitui `Explore` e `general-purpose` |
 
 ### Subagente de busca nunca no tier caro
 
@@ -33,7 +33,7 @@ conselho, conteúdo — roda num tier intermediário. Busca roda no barato.
 explícito, sobem no modelo mais caro que você tiver — para tarefas que só leem
 arquivo. Num período medido, isso foi **20% do consumo total**.
 
-- Buscar/localizar → **`busca`**. Nunca `Explore`, nunca `general-purpose`.
+- Buscar/localizar → **`explorador-codigo`**. Nunca `Explore`, nunca `general-purpose`.
 - Se precisar de um deles mesmo assim, passe `model` explícito na chamada.
 - Todo agente do time tem `model:` no frontmatter. Nenhum herda por acidente.
 
