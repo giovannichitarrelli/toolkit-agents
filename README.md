@@ -1,74 +1,82 @@
-<a id="topo"></a>
+<a id="top"></a>
 <div align="center">
 
-# 🧰 Toolkit de agentes
+# 🧰 Agent Toolkit for Claude Code
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&pause=1000&color=7C9CF7&center=true&vCenter=true&width=700&lines=Um+time+de+agentes+para+o+Claude+Code;Nada+fecha+sem+executar+de+verdade;C%C3%B3digo+%C2%B7+Design+%C2%B7+V%C3%ADdeo+%C2%B7+Imagem+%C2%B7+Conte%C3%BAdo" alt="Toolkit de agentes" />
+🇧🇷 [Leia em português](README.pt-BR.md)
 
-*Um time de agentes especialistas para o Claude Code — e o mapa de ferramentas
-para código, design, vídeo, imagem e conteúdo.*
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&pause=1000&color=7C9CF7&center=true&vCenter=true&width=700&lines=A+team+of+agents+for+Claude+Code;Nothing+ships+until+it+actually+runs;Code+%C2%B7+Design+%C2%B7+Video+%C2%B7+Image+%C2%B7+Content" alt="Agent Toolkit" />
+
+*A team of specialist agents for Claude Code, plus a map of tools for code,
+design, video, image and content.*
 
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Feito para Claude Code](https://img.shields.io/badge/feito%20para-Claude%20Code-CC785C.svg)](https://docs.claude.com/en/docs/claude-code)
-[![Superpowers](https://img.shields.io/badge/requer-superpowers-8A2BE2.svg)](https://github.com/anthropics/claude-plugins-official)
-[![Feito no Brasil](https://img.shields.io/badge/feito%20no-Brasil%20%F0%9F%87%A7%F0%9F%87%B7-009c3b.svg)](#)
+[![Built for Claude Code](https://img.shields.io/badge/built%20for-Claude%20Code-CC785C.svg)](https://docs.claude.com/en/docs/claude-code)
+[![Superpowers](https://img.shields.io/badge/requires-superpowers-8A2BE2.svg)](https://github.com/anthropics/claude-plugins-official)
+[![Made in Brazil](https://img.shields.io/badge/made%20in-Brazil%20%F0%9F%87%A7%F0%9F%87%B7-009c3b.svg)](#)
 
 </div>
 
----
-
-## 🧭 Índice
-
-- [💡 A ideia](#a-ideia)
-- [🚀 Comece por aqui](#comece-por-aqui)
-- [🚦 Preciso de… → faça isto](#preciso-de)
-- [🗺️ O fluxo](#o-fluxo)
-- [🧑‍🤝‍🧑 O time](#o-time)
-- [🧩 As skills](#as-skills)
-- [🌙 O guarda noturna](#o-guarda-noturna)
-- [🎯 Nichos](#nichos)
-- [📚 Documentação](#documentacao)
-- [📋 Prompts prontos](#prompts-prontos)
-- [🙏 Créditos](#creditos)
+> [!NOTE]
+> The agent definitions, skills and docs are written in Brazilian Portuguese.
+> Claude follows them no matter which language you prompt in. Agent names are
+> file names, so they stay in Portuguese; each one is glossed in English below.
 
 ---
 
-## <a id="a-ideia"></a>💡 A ideia
+## 🧭 Contents
 
-Um fluxo de IA com uma regra que quase nenhum tem: **nada fecha sem alguém
-executar o sistema de verdade.**
+- [💡 The idea](#the-idea)
+- [🚀 Getting started](#getting-started)
+- [🚦 I need… → do this](#i-need)
+- [🗺️ The workflow](#the-workflow)
+- [🧑‍🤝‍🧑 The team](#the-team)
+- [🧩 Skills](#skills)
+- [🌙 Night guard](#night-guard)
+- [🎯 Niches](#niches)
+- [📚 Documentation](#documentation)
+- [📋 Ready-made prompts](#prompts)
+- [🙏 Credits](#credits)
 
-A sessão principal **orquestra**: entende o problema, decide, delega. Ela não
-implementa. O trabalho vai para especialistas de escopo estreito, cada um com um
-gatilho claro de "quando usar" e um **tier de modelo declarado** — busca em
-arquivo não precisa do modelo mais caro; decisão de arquitetura precisa. No fim,
-um agente que **não lê código** executa o fluxo real e volta com evidência. Sem
-essa evidência, a tarefa não fecha.
+---
 
-Três coisas que a maioria das coleções não tem:
+## <a id="the-idea"></a>💡 The idea
+
+An AI workflow with a rule almost none of them have: **nothing is done until
+someone actually runs the system.**
+
+The main session **orchestrates**: it understands the problem, decides and
+delegates. It does not implement. Work goes to narrowly scoped specialists, each
+with a clear "when to use" trigger and a **declared model tier**: searching files
+doesn't need the most expensive model; an architecture decision does. At the end,
+an agent that **doesn't read code** runs the real flow and comes back with
+evidence. Without that evidence, the task stays open.
+
+Three things most agent collections don't have:
 
 > [!IMPORTANT]
-> **🧪 1. Prova de execução, não de leitura.** O `analista-qa` roda o sistema
-> com JWT de usuário real — nunca com chave de serviço, que fura RLS e faz todo
-> teste passar. Se não rodou, o veredito é NÃO PROVADO, e isso bloqueia o commit.
+> **🧪 1. Proof by execution, not by reading.** `analista-qa` runs the system
+> with a real user's JWT, never with a service key, which bypasses RLS and makes
+> every test pass. If it didn't run, the verdict is NOT PROVEN, and that blocks
+> the commit.
 >
-> **🔁 2. A prova vira suíte.** A skill `provas-de-regressao` grava o que o
-> analista-qa executou em `provas/` e roda a suíte inteira antes de provar
-> qualquer coisa nova.
+> **🔁 2. The proof becomes a suite.** The `provas-de-regressao` skill saves what
+> the QA agent ran into `provas/` and runs the whole suite before proving
+> anything new.
 >
-> **💸 3. Custo como restrição de projeto.** Tier de modelo por agente. Busca no
-> tier barato. Multiagente só nos três casos em que se paga.
+> **💸 3. Cost as a design constraint.** A model tier per agent. Search on the
+> cheap tier. Multi-agent only in the three cases where it pays off.
 
-## <a id="comece-por-aqui"></a>🚀 Comece por aqui
+## <a id="getting-started"></a>🚀 Getting started
 
 ```bash
 git clone https://github.com/giovannichitarrelli/toolkit-agents
 cd toolkit-agents
-./instalar.sh                 # 👀 prévia: mostra o que faria
-./instalar.sh --aplicar       # 📦 copia agentes e skills para ~/.claude
+./instalar.sh                 # 👀 dry run: shows what it would do
+./instalar.sh --aplicar       # 📦 copies agents and skills into ~/.claude
 ```
 
-Dentro do `claude`:
+Inside `claude`:
 
 ```
 /plugin marketplace add anthropics/claude-plugins-official
@@ -78,203 +86,205 @@ Dentro do `claude`:
 /plugin install hookify@claude-plugins-official
 ```
 
-Depois adapte os três arquivos de [`templates/`](templates/) à mão e reinicie a
-sessão. Passo a passo em [📦 Instalação](docs/01-instalacao.md).
+Then adapt the three files in [`templates/`](templates/) by hand and restart the
+session. Step by step in [📦 Installation](docs/01-instalacao.md).
 
-## <a id="preciso-de"></a>🚦 Preciso de… → faça isto
+## <a id="i-need"></a>🚦 I need… → do this
 
-| Preciso de… | Comece por |
+| I need… | Start with |
 |---|---|
-| 🆕 Feature nova | `arquiteto-software` → [fluxo](docs/02-fluxo.md) |
-| 🐛 Consertar bug | `systematic-debugging` → `analista-qa` |
-| 🗄️ Tabela, RLS, RPC | `arquiteto-dados` **antes** do código |
-| 🚀 Publicar | `revisor-seguranca` + `analista-qa` |
-| 🧬 Identidade visual | prompt [`06-extrair-design-system`](prompts/06-extrair-design-system.md) |
-| 🖥️ Tela ou landing | [🎨 Design e UI](docs/nichos/design-ui.md) |
-| 🎬 Vídeo | [🎬 Vídeo](docs/nichos/video.md) |
-| 🖼️ Imagem, post, carrossel | [🖼️ Imagem](docs/nichos/imagem.md) |
-| ✍️ Artigo de blog | `especialista-seo` → `humanizer` |
+| 🆕 A new feature | `arquiteto-software` → [workflow](docs/02-fluxo.md) |
+| 🐛 To fix a bug | `systematic-debugging` → `analista-qa` |
+| 🗄️ A table, RLS policy or RPC | `arquiteto-dados` **before** any code |
+| 🚀 To ship | `revisor-seguranca` + `analista-qa` |
+| 🧬 A visual identity | prompt [`06-extrair-design-system`](prompts/06-extrair-design-system.md) |
+| 🖥️ A screen or landing page | [🎨 Design & UI](docs/nichos/design-ui.md) |
+| 🎬 Video | [🎬 Video](docs/nichos/video.md) |
+| 🖼️ An image, post or carousel | [🖼️ Image](docs/nichos/imagem.md) |
+| ✍️ A blog post | `especialista-seo` → `humanizer` |
 
-Tabela completa em [🧭 Nichos](docs/nichos/README.md#-preciso-de--faça-isto).
+Full table in [🧭 Niches](docs/nichos/README.md#-preciso-de--faça-isto).
 
-<div align="right"><a href="#topo">▲ voltar ao topo</a></div>
+<div align="right"><a href="#top">▲ back to top</a></div>
 
 ---
 
-## <a id="o-fluxo"></a>🗺️ O fluxo
+## <a id="the-workflow"></a>🗺️ The workflow
 
 ```mermaid
 flowchart LR
-    P["📝 Planejar<br/>arquiteto-software"] --> DS["🎨 Design<br/>designer-ui"]
-    DS --> D["🗄️ Dados<br/>arquiteto-dados"]
-    D --> E["🛠️ Executar<br/>desenvolvedor · ondas"]
-    E --> R["🔍 Revisar em paralelo<br/>revisor-codigo + revisor-seguranca"]
-    R --> V["🧪 Provar<br/>analista-qa"]
+    P["📝 Plan<br/>arquiteto-software"] --> DS["🎨 Design<br/>designer-ui"]
+    DS --> D["🗄️ Data<br/>arquiteto-dados"]
+    D --> E["🛠️ Build<br/>desenvolvedor · waves"]
+    E --> R["🔍 Review in parallel<br/>revisor-codigo + revisor-seguranca"]
+    R --> V["🧪 Prove<br/>analista-qa"]
     V --> C["✅ Commit"]
 
     SP(("⭐ Superpowers"))
     C7(("📚 Context7"))
     RTK(("🪙 RTK"))
-    G(("🌙 Guarda noturna"))
+    G(("🌙 Night guard"))
     S(("🔁 provas/"))
 
-    SP -. disciplina .-> P
-    C7 -. API real .-> E
-    RTK -. barateia .-> E
-    S -. regressão .-> V
-    V -. grava prova .-> S
-    G -. gates toda noite .-> C
+    SP -. discipline .-> P
+    C7 -. real API docs .-> E
+    RTK -. cheaper .-> E
+    S -. regression .-> V
+    V -. saves proof .-> S
+    G -. nightly gates .-> C
 ```
 
-Quem conduz é a skill líder **`/dev`**: você digita `/dev <o que quer>` e a
-sessão principal chama cada especialista na hora certa.
+The **`/dev`** lead skill drives it: type `/dev <what you want>` and the main
+session calls each specialist at the right moment.
 
-O 🎨 só entra quando a tarefa cria ou muda tela; o 🗄️, quando toca banco. A
-revisão de segurança roda junto com a de código quando o diff toca auth, webhook,
-env, pagamento ou RLS. O 🧪 nunca é opcional —
-[por quê](docs/02-fluxo.md).
+🎨 only runs when the task creates or changes a screen; 🗄️ only when it touches
+the database. The security review runs alongside the code review whenever the
+diff touches auth, webhooks, env vars, payments or RLS. 🧪 is never optional:
+[here's why](docs/02-fluxo.md).
 
-## <a id="o-time"></a>🧑‍🤝‍🧑 O time
+## <a id="the-team"></a>🧑‍🤝‍🧑 The team
 
 > [!IMPORTANT]
-> **Subagente não chama subagente.** No Claude Code, um agente despachado não
-> consegue despachar outro. Por isso o time não tem um "agente-chefe": tem uma
-> **skill líder** (`skills/dev/`) que roda na sessão principal, decide o passo e
-> chama o especialista certo.
+> **Subagents can't call subagents.** In Claude Code, a dispatched agent can't
+> dispatch another one. So the team has no "lead agent". It has a **lead skill**
+> (`skills/dev/`) that runs in the main session, decides the next step and calls
+> the right specialist.
 
-**Time Dev** — liderado pela skill `/dev`:
+**Dev team**, led by the `/dev` skill:
 
-| | Agente | Tier | Quando |
-|---|---|---|---|
-| 🐕 | `explorador-codigo` | **barato** | Localiza código. Substitui `Explore` e `general-purpose` |
-| 📝 | `arquiteto-software` | médio | Planeja antes de qualquer código (e escreve PRD). Tabela de tarefas e de ondas |
-| 🗄️ | `arquiteto-dados` | médio | Schema, migration, RLS, índice, view, RPC, grant — **antes** do desenvolvedor |
-| 🛠️ | `desenvolvedor` | **alto** | Implementa a partir de plano aprovado. O único no tier alto |
-| 🔍 | `revisor-codigo` | médio | Bug, furo de fluxo, drift de contrato, hardcode |
-| 🛡️ | `revisor-seguranca` | médio | AppSec com OWASP/ASVS: IDOR, RLS por operação, SECURITY DEFINER, grants, webhook, CORS, SSRF, prompt injection, pagamento |
-| 🏗️ | `engenheiro-infra` | médio | Capacidade e custo: memória, CPU, quotas, plano × config, pico, teste de carga |
-| 🧪 | `analista-qa` | médio | **Executa** o fluxo e volta com prova. Fecha a tarefa |
-| 🏴‍☠️ | `red-team` | médio | Pentest de verdade com contas efêmeras. **Só sob pedido explícito**, nunca no fluxo |
+| | Agent | Role | Tier | When |
+|---|---|---|---|---|
+| 🐕 | `explorador-codigo` | code explorer | **cheap** | Finds code. Replaces `Explore` and `general-purpose` |
+| 📝 | `arquiteto-software` | software architect | mid | Plans before any code (and writes PRDs). Task and wave tables |
+| 🗄️ | `arquiteto-dados` | data architect | mid | Schema, migrations, RLS, indexes, views, RPCs, grants, **before** the developer |
+| 🛠️ | `desenvolvedor` | developer | **high** | Implements from an approved plan. The only high-tier agent |
+| 🔍 | `revisor-codigo` | code reviewer | mid | Bugs, flow gaps, contract drift, hardcoded values |
+| 🛡️ | `revisor-seguranca` | security reviewer | mid | AppSec with OWASP/ASVS: IDOR, per-operation RLS, SECURITY DEFINER, grants, webhooks, CORS, SSRF, prompt injection, payments |
+| 🏗️ | `engenheiro-infra` | infra engineer | mid | Capacity and cost: memory, CPU, quotas, plan vs config, peak load, load tests |
+| 🧪 | `analista-qa` | QA analyst | mid | **Runs** the flow and comes back with proof. Closes the task |
+| 🏴‍☠️ | `red-team` | red team | mid | Real pentest with throwaway accounts. **Only on explicit request**, never in the flow |
 
-**De apoio** (entram no fluxo quando o assunto pede):
+**Support** (joins the flow when the topic calls for it):
 
-| | Agente | Tier | Quando |
-|---|---|---|---|
-| 🎨 | `designer-ui` | médio | Spec de tela antes do desenvolvedor: tokens, estados, motion, acessibilidade, referência real (21st.dev) |
-| 🔎 | `especialista-seo` | médio | SEO e otimização para assistentes de IA |
+| | Agent | Role | Tier | When |
+|---|---|---|---|---|
+| 🎨 | `designer-ui` | UI designer | mid | Screen spec before the developer: tokens, states, motion, accessibility, real references (21st.dev) |
+| 🔎 | `especialista-seo` | SEO specialist | mid | SEO and optimization for AI assistants |
 
 > [!TIP]
-> Adapte o elenco aos **seus** domínios. Agente para domínio que você não tem é
-> peso morto na tabela de roteamento.
+> Adapt the cast to **your** domains. An agent for a domain you don't have is
+> dead weight in the routing table.
 
-## <a id="as-skills"></a>🧩 As skills
+## <a id="skills"></a>🧩 Skills
 
-| | Skill | O que faz |
+| | Skill | What it does |
 |---|---|---|
-| 🧭 | `dev` | Skill líder do time Dev: `/dev` conduz planejar → design → dados → executar → revisar → provar |
-| 🌊 | `ondas-paralelas` | Plano em ondas: `Files:`/`Depends-on:`, arquivos disjuntos, e **implementador nunca commita** |
-| 🧪 | `provas-de-regressao` | A prova do analista-qa vira script re-rodável; pega regressão antes de provar coisa nova |
-| 🚦 | `quality-gates` | Gates de lint com severidade decidida pela contagem real de violações |
+| 🧭 | `dev` | Lead skill for the Dev team: `/dev` runs plan → design → data → build → review → prove |
+| 🌊 | `ondas-paralelas` | Parallel waves: `Files:`/`Depends-on:`, disjoint files, and **implementers never commit** |
+| 🧪 | `provas-de-regressao` | Turns the QA proof into a re-runnable script; catches regressions before proving anything new |
+| 🚦 | `quality-gates` | Lint gates whose severity is set by the real violation count |
 
-## <a id="o-guarda-noturna"></a>🌙 O guarda noturna
+## <a id="night-guard"></a>🌙 Night guard
 
-Um cron local que roda **os gates que o seu projeto já tem** e deixa um
-relatório. Bash puro: **zero token**. Verde não imprime nada; vermelho abre a
-primeira sessão do dia com o aviso.
+A local cron job that runs **the gates your project already has** and leaves a
+report. Plain bash: **zero tokens**. Green prints nothing; red opens the first
+session of the day with a warning.
 
 [`templates/guarda-noturna/`](templates/guarda-noturna/) ·
-[🌙 Guarda noturna](docs/06-guarda-noturna.md)
+[🌙 Night guard](docs/06-guarda-noturna.md)
 
-<div align="right"><a href="#topo">▲ voltar ao topo</a></div>
+<div align="right"><a href="#top">▲ back to top</a></div>
 
 ---
 
-## <a id="nichos"></a>🎯 Nichos
+## <a id="niches"></a>🎯 Niches
 
-Ferramentas, skills e conectores organizados por área. Cada página tem o kit,
-quando usar cada peça, instalação e um prompt para começar.
+Tools, skills and connectors grouped by area. Each page has the kit, when to use
+each piece, installation and a prompt to get started.
 
-| | Nicho | Destaques |
+| | Niche | Highlights |
 |---|---|---|
-| 💻 | [Código](docs/nichos/codigo.md) | Superpowers · ondas · provas · quality gates · Context7 · Graphify |
-| 🎨 | [Design e UI](docs/nichos/design-ui.md) | shadcn · 21st.dev · Magic UI · Dribbble · Behance · Mobbin · boas práticas |
-| 🎬 | [Vídeo](docs/nichos/video.md) | Remotion · HyperFrames · claude-video · Higgsfield · Veo/Seedance · ElevenLabs |
-| 🖼️ | [Imagem](docs/nichos/imagem.md) | Nano Banana 2 · Canva · Higgsfield |
-| 🧪 | [Testes e navegador](docs/nichos/testes-navegador.md) | Claude in Chrome · Playwright · agent-browser · DevTools MCP |
-| ✍️ | [Conteúdo e SEO](docs/nichos/conteudo-seo.md) | `especialista-seo` · humanizer |
-| 📄 | [Documentos](docs/nichos/documentos.md) | docx · pdf · pptx · xlsx |
-| ⚡ | [Automação](docs/nichos/automacao.md) | n8n · guarda noturna · `/schedule` |
+| 💻 | [Code](docs/nichos/codigo.md) | Superpowers · waves · proofs · quality gates · Context7 · Graphify |
+| 🎨 | [Design & UI](docs/nichos/design-ui.md) | shadcn · 21st.dev · Magic UI · Dribbble · Behance · Mobbin · best practices |
+| 🎬 | [Video](docs/nichos/video.md) | Remotion · HyperFrames · claude-video · Higgsfield · Veo/Seedance · ElevenLabs |
+| 🖼️ | [Image](docs/nichos/imagem.md) | Nano Banana 2 · Canva · Higgsfield |
+| 🧪 | [Testing & browser](docs/nichos/testes-navegador.md) | Claude in Chrome · Playwright · agent-browser · DevTools MCP |
+| ✍️ | [Content & SEO](docs/nichos/conteudo-seo.md) | `especialista-seo` · humanizer |
+| 📄 | [Documents](docs/nichos/documentos.md) | docx · pdf · pptx · xlsx |
+| ⚡ | [Automation](docs/nichos/automacao.md) | n8n · night guard · `/schedule` |
 
-## <a id="documentacao"></a>📚 Documentação
+## <a id="documentation"></a>📚 Documentation
 
-### 📖 Fundamentos
+Docs are in Portuguese.
+
+### 📖 Foundations
 
 | | Doc | |
 |---|---|---|
-| 🔭 | [Visão geral](docs/00-visao-geral.md) | Por que cada peça existe, e o que cada uma evitou |
-| 📦 | [Instalação](docs/01-instalacao.md) | Do zero ao fluxo rodando |
-| 🗺️ | [O fluxo](docs/02-fluxo.md) | Os sete passos, e por que o sexto não é opcional |
+| 🔭 | [Overview](docs/00-visao-geral.md) | Why each piece exists, and what each one prevented |
+| 📦 | [Installation](docs/01-instalacao.md) | From zero to a running workflow |
+| 🗺️ | [The workflow](docs/02-fluxo.md) | The seven steps, and why the sixth isn't optional |
 
-### ⚙️ Como funciona
-
-| | Doc | |
-|---|---|---|
-| 🧪 | [Provas de execução](docs/03-provas.md) | O analista-qa e a suíte de regressão |
-| 🌊 | [Ondas paralelas](docs/04-ondas.md) | Quando paralelizar é seguro, e quando é despesa |
-| 💸 | [Custo](docs/05-custo.md) | Tier por agente, contexto como custo, proxy de tokens |
-| 🌙 | [Guarda noturna](docs/06-guarda-noturna.md) | O worker que não gasta token |
-| 🚦 | [Quality gates](docs/07-quality-gates.md) | Regra nova entra como aviso, nunca como erro |
-
-### 🛠️ Ferramentas
+### ⚙️ How it works
 
 | | Doc | |
 |---|---|---|
-| 🛠️ | [Ferramentas avaliadas](docs/08-ferramentas.md) | As 14 do vibe-coding-toolkit: o que já está, o que instalar, o que pular |
-| 🪝 | [Hooks](docs/09-hooks.md) | Travas do hookify e hook que falha aberto |
-| 🧭 | [Nichos](docs/nichos/README.md) | O mapa "preciso de X → use Y" |
+| 🧪 | [Execution proofs](docs/03-provas.md) | The QA agent and the regression suite |
+| 🌊 | [Parallel waves](docs/04-ondas.md) | When parallelizing is safe, and when it's just cost |
+| 💸 | [Cost](docs/05-custo.md) | Tier per agent, context as cost, token proxy |
+| 🌙 | [Night guard](docs/06-guarda-noturna.md) | The worker that spends no tokens |
+| 🚦 | [Quality gates](docs/07-quality-gates.md) | A new rule lands as a warning, never as an error |
 
-## <a id="prompts-prontos"></a>📋 Prompts prontos
+### 🛠️ Tools
 
-| | Prompt | Quando |
+| | Doc | |
 |---|---|---|
-| 🧼 | [Sanidade do projeto](prompts/01-sanidade-do-projeto.md) | Mapa verificado de um repo |
-| 🌊 | [Plano em ondas](prompts/02-plano-em-ondas.md) | Plano aprovado → ondas |
-| 🔍 | [Review multiagente](prompts/03-review-multiagente.md) | Diff grande antes de commit |
-| 🌙 | [Montar o guarda](prompts/04-montar-guarda.md) | Cron de gates num projeto |
-| 🧪 | [Primeira prova](prompts/05-primeira-prova.md) | Depois de um PROVADO |
-| 🧬 | [Extrair design system](prompts/06-extrair-design-system.md) | Entrevista: logo + referências → tokens |
-| 🖥️ | [Tela a partir de referência](prompts/07-tela-a-partir-de-referencia.md) | Referência + tokens → tela |
+| 🛠️ | [Tools reviewed](docs/08-ferramentas.md) | The 14 from vibe-coding-toolkit: what's in, what to install, what to skip |
+| 🪝 | [Hooks](docs/09-hooks.md) | hookify guards, and a hook that fails open |
+| 🧭 | [Niches](docs/nichos/README.md) | The "I need X → use Y" map |
 
-➕ **9 prompts do vibe-coding-toolkit** (burndown de ESLint, memory bootstrap,
-quebra de arquivo gigante…) em
+## <a id="prompts"></a>📋 Ready-made prompts
+
+| | Prompt | When |
+|---|---|---|
+| 🧼 | [Project sanity check](prompts/01-sanidade-do-projeto.md) | A verified map of a repo |
+| 🌊 | [Wave plan](prompts/02-plano-em-ondas.md) | Approved plan → waves |
+| 🔍 | [Multi-agent review](prompts/03-review-multiagente.md) | A big diff before commit |
+| 🌙 | [Set up the night guard](prompts/04-montar-guarda.md) | Gate cron for a project |
+| 🧪 | [First proof](prompts/05-primeira-prova.md) | After a PROVEN verdict |
+| 🧬 | [Extract a design system](prompts/06-extrair-design-system.md) | Interview: logo + references → tokens |
+| 🖥️ | [Screen from a reference](prompts/07-tela-a-partir-de-referencia.md) | Reference + tokens → screen |
+
+➕ **9 prompts from vibe-coding-toolkit** (ESLint burndown, memory bootstrap,
+splitting giant files…), in English, at
 [`prompts/vibe-coding-toolkit/`](prompts/README.md#-do-vibe-coding-toolkit-matheus-gomes).
 
-<div align="right"><a href="#topo">▲ voltar ao topo</a></div>
+<div align="right"><a href="#top">▲ back to top</a></div>
 
 ---
 
-## ✅ Requisitos
+## ✅ Requirements
 
 - 🤖 [Claude Code](https://docs.claude.com/en/docs/claude-code)
-- ⭐ Plugin `superpowers` — `/plugin install superpowers@claude-plugins-official`
-- 📚 Plugin `context7` — documentação atual de lib, contra API alucinada
-- 🪙 Opcional: proxy de tokens ([`templates/RTK.md`](templates/RTK.md))
+- ⭐ `superpowers` plugin: `/plugin install superpowers@claude-plugins-official`
+- 📚 `context7` plugin: current library docs, against hallucinated APIs
+- 🪙 Optional: token proxy ([`templates/RTK.md`](templates/RTK.md))
 
-## <a id="creditos"></a>🙏 Créditos
+## <a id="credits"></a>🙏 Credits
 
 <details>
-<summary><strong>Em cima de ombros de gigantes — clique para expandir</strong></summary>
+<summary><strong>Standing on the shoulders of giants (click to expand)</strong></summary>
 
 <br/>
 
-A estrutura de documentação, as ideias de orquestração em ondas e de quality
-gates como migração rastreada, e os prompts em
-[`prompts/vibe-coding-toolkit/`](prompts/vibe-coding-toolkit/) vêm do
-**[vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit)**,
-de Matheus Gomes, sob licença MIT. Os agentes, as skills, o guarda noturna, o
-modelo de prova de execução e os guias de nicho são deste repositório.
+The documentation structure, the ideas of wave orchestration and of quality gates
+as a tracked migration, and the prompts in
+[`prompts/vibe-coding-toolkit/`](prompts/vibe-coding-toolkit/) come from
+**[vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit)**
+by Matheus Gomes, under the MIT license. The agents, skills, night guard,
+execution-proof model and niche guides are from this repository.
 
-Ferramentas de terceiros citadas nos nichos pertencem aos seus autores:
+Third-party tools mentioned in the niches belong to their authors:
 [Superpowers](https://github.com/anthropics/claude-plugins-official) ·
 [Remotion](https://www.remotion.dev) ·
 [HyperFrames](https://github.com/heygen-com/hyperframes) ·
@@ -289,20 +299,21 @@ Ferramentas de terceiros citadas nos nichos pertencem aos seus autores:
 [agent-browser](https://github.com/vercel-labs/agent-browser) ·
 [n8n-skills](https://github.com/czlonkowski/n8n-skills).
 
-Leitura de origem:
+Background reading:
 [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)
-e
+and
 [Multi-Agent Systems: When to Use Them](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them),
-da Anthropic — o custo de 3–10× que a regra de ondas cita sai do segundo.
+both from Anthropic. The 3–10× cost figure the wave rule cites comes from the
+second one.
 
 </details>
 
-## ⚖️ Licença
+## ⚖️ License
 
-MIT — veja [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 <div align="center">
 
-Feito com 🤖 + ☕, uma prova de cada vez.
+Made with 🤖 + ☕, one proof at a time.
 
 </div>
