@@ -18,10 +18,10 @@ um prompt para começar.
 
 | Preciso de… | Comece por |
 |---|---|
-| 🆕 Feature nova | agente `planejador` → [fluxo](../02-fluxo.md) |
-| 🐛 Consertar bug | skill `systematic-debugging` → `verificador` |
+| 🆕 Feature nova | agente `arquiteto-software` → [fluxo](../02-fluxo.md) |
+| 🐛 Consertar bug | skill `systematic-debugging` → `analista-qa` |
 | 🗄️ Mexer em tabela, RLS, RPC | agente `arquiteto-dados` **antes** do código |
-| 🚀 Publicar / deploy | `revisor-seguranca` + `verificador` |
+| 🚀 Publicar / deploy | `revisor-seguranca` + `analista-qa` |
 | 🧬 Identidade visual de um projeto | prompt [`06-extrair-design-system`](../../prompts/06-extrair-design-system.md) |
 | 🖥️ Tela ou landing nova | [Design e UI](design-ui.md) → prompt [`07`](../../prompts/07-tela-a-partir-de-referencia.md) |
 | 👀 Referência visual | [Dribbble, Behance, Mobbin, Godly…](design-ui.md#-inspiração) |

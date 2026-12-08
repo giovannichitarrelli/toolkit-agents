@@ -5,9 +5,9 @@
 Todo agente tem `model:` no frontmatter. Nenhum herda.
 
 ```
-alto    executor                      só ele
-médio   planejador, arquiteto-dados, revisores, verificador,
-        engenheiro-infra, especialista-seo, designer-ui
+alto    desenvolvedor                      só ele
+médio   arquiteto-software, arquiteto-dados, revisores, analista-qa,
+        engenheiro-infra, red-team, especialista-seo, designer-ui
 barato  explorador-codigo
 ```
 

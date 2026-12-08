@@ -30,7 +30,7 @@ em português, bloco de prompt em inglês, como no original.
 | 🧼 | [Sanitização de projeto](vibe-coding-toolkit/01-project-sanitation.md) | Faxina geral medindo antes de agir | `01-sanidade-do-projeto` |
 | 🔥 | [ESLint warning burndown](vibe-coding-toolkit/02-eslint-warning-burndown.md) | Zerar pilha de warnings sem refatoração silenciosa | — |
 | 🔍 | [Code review multi-agente](vibe-coding-toolkit/03-multi-agent-code-review.md) | Revisores em paralelo + síntese com dedupe e ranking | `03-review-multiagente` |
-| 💡 | [Brainstorm até plano](vibe-coding-toolkit/04-brainstorm-to-plan.md) | Pedido em aberto → plano com verificação por passo | agente `planejador` |
+| 💡 | [Brainstorm até plano](vibe-coding-toolkit/04-brainstorm-to-plan.md) | Pedido em aberto → plano com verificação por passo | agente `arquiteto-software` |
 | 🌊 | [Parallel wave dispatch](vibe-coding-toolkit/05-parallel-wave-dispatch.md) | Lista de tarefas → ondas seguras | `02-plano-em-ondas` |
 | 🧠 | [Memory bootstrap](vibe-coding-toolkit/06-memory-bootstrap.md) | Memória em duas camadas num projeto novo | — |
 | ⚙️ | [Setup completo de ESLint](vibe-coding-toolkit/07-eslint-complete-setup.md) | `eslint.config.mjs` do zero, flat config | — |
@@ -38,5 +38,5 @@ em português, bloco de prompt em inglês, como no original.
 | ✂️ | [Quebrar arquivos gigantes](vibe-coding-toolkit/09-file-size-refactor.md) | Dividir por responsabilidade, um arquivo por commit | — |
 
 Onde há equivalente, os dois convivem: o daqui está acoplado ao time de agentes
-(`verificador`, `ondas-paralelas`); o do Matheus é genérico e roda em qualquer
+(`analista-qa`, `ondas-paralelas`); o do Matheus é genérico e roda em qualquer
 agente que leia uma URL.

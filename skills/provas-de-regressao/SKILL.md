@@ -1,11 +1,11 @@
 ---
 name: provas-de-regressao
-description: Persiste a prova que o verificador acabou de executar como script re-rodável em provas/, e roda a suíte existente antes de provar coisa nova para pegar regressão. Use dentro do verificador — no início (rodar a suíte) e no fim (gravar a prova nova). Use também quando quem pediu pedir para rodar as provas, ver o que já está provado, ou montar a pasta provas/ num subprojeto.
+description: Persiste a prova que o analista-qa acabou de executar como script re-rodável em provas/, e roda a suíte existente antes de provar coisa nova para pegar regressão. Use dentro do analista-qa — no início (rodar a suíte) e no fim (gravar a prova nova). Use também quando quem pediu pedir para rodar as provas, ver o que já está provado, ou montar a pasta provas/ num subprojeto.
 ---
 
 # Provas de regressão
 
-O `verificador` prova que o fluxo funciona **hoje** e joga a prova fora. Dois meses depois alguém altera uma policy e quebra aquele fluxo — e ninguém roda aquela prova de novo, porque a tarefa da vez é outra.
+O `analista-qa` prova que o fluxo funciona **hoje** e joga a prova fora. Dois meses depois alguém altera uma policy e quebra aquele fluxo — e ninguém roda aquela prova de novo, porque a tarefa da vez é outra.
 
 Esta skill converte a prova de momento em suíte: mesma prova, mesmo JWT de usuário, mesmo banco real — só que gravada e re-rodável.
 
@@ -40,6 +40,7 @@ Sempre. Antes de qualquer coisa da tarefa nova.
 - Tudo passou → siga para a verificação normal.
 - Alguma falhou → **isso é REGRESSÃO**, e é achado separado do resultado da tarefa. Reporte em seção própria, com o nome da prova e o output. **Regressão bloqueia o commit** igual a `NÃO PROVADO`, mesmo que a tarefa nova esteja perfeita.
 - `--escrita` só quando o diff toca um fluxo que tem prova de escrita. Elas escrevem em produção.
+- Se o projeto tem suíte de latência (ex.: `provas/performance/` com orçamento p50/p95 em `orcamentos.conf`; não vem no `modelo/`), rode-a quando o diff toca RPC/view/consulta/tela quente. Orçamento só DESCE sem explicação; subir exige comentário na linha com data e motivo.
 
 Prova que não roda mais porque o fluxo deixou de existir: **reporte, não apague.** Remover prova é decisão de quem pediu — prova apagada em silêncio é cobertura perdida sem ninguém saber.
 
@@ -50,6 +51,8 @@ Depois do veredito **PROVADO**, e só então: transforme as consultas e chamadas
 Grave só o que **prova comportamento**, não o que inspeciona ambiente. `list_tables`, `get_advisors` e leitura de log são diagnóstico, não prova — ficam de fora.
 
 Uma prova por fluxo, não por tarefa. Se o fluxo já tem prova, **atualize a existente** em vez de criar `-v2`.
+
+Com suíte de latência no projeto: RPC/view nova em tela quente ganha linha no orçamento junto com a prova.
 
 ### Cabeçalho obrigatório
 
@@ -107,7 +110,7 @@ Sempre de env, nunca no arquivo. Antes de gravar, confirme que `provas/.env` est
 
 ## Passo 3 — reportar
 
-O veredito do `verificador` ganha duas linhas:
+O veredito do `analista-qa` ganha duas linhas:
 
 ```
 REGRESSÃO: nenhuma | <provas que falharam>

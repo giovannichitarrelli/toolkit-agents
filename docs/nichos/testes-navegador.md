@@ -1,6 +1,6 @@
 # 🧪 Testes e navegador
 
-O `verificador` precisa **executar** o fluxo web. Três ferramentas, três
+O `analista-qa` precisa **executar** o fluxo web. Três ferramentas, três
 papéis — não são intercambiáveis.
 
 | | Ferramenta | Tipo | Para quê | Status |

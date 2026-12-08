@@ -51,7 +51,7 @@ coluna matando um `upsert`, PostgREST cortando a lista em 1000, ausência de dad
 virando zero na tela, gate que só existe no cliente.
 
 **Os seis passam por code review e ficam verdes em teste unitário.** Só caem
-quando alguém executa como usuário real. É por isso que o `verificador` não lê
+quando alguém executa como usuário real. É por isso que o `analista-qa` não lê
 código: ele roda o sistema, com JWT de usuário — nunca com chave de serviço, que
 fura RLS e faz todo teste passar.
 
@@ -59,7 +59,7 @@ Detalhe em [03 — Provas de execução](03-provas.md).
 
 ## 🧪 4. A prova não se joga fora
 
-O verificador prova que o fluxo funciona **hoje**. Dois meses depois alguém altera
+O analista-qa prova que o fluxo funciona **hoje**. Dois meses depois alguém altera
 uma policy, quebra aquele fluxo, e ninguém roda aquela prova de novo — porque a
 tarefa da vez é outra.
 

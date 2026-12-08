@@ -47,6 +47,7 @@ Cinco peças. Objetivo: **publicar = criar um arquivo de conteúdo**, nada mais.
 - Meta description 140–160 caracteres, com a keyword.
 - Slug curto, minúsculo, com a keyword.
 - Internal linking em todo artigo.
+- **Keyword nunca é colada crua no texto.** "dentista <bairro> preço" é termo de busca, não português. Keyword local se escreve com preposição ("em <bairro>") e só onde o lugar importa (onde fazer, como escolher o profissional); pergunta sobre dor, duração, risco ou indicação não leva bairro. Se o seu gerador valida a keyword literal em título/H2, cadastre-a já na forma natural: a IA repete o que estiver lá. Frase que soa estranha por causa de SEO: reescreva ou tire o termo.
 
 ## Regras de GEO (o que faz a IA citar)
 - Definição clara e autocontida logo no início de cada seção — a seção responde sozinha, sem depender do resto.

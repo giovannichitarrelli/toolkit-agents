@@ -57,9 +57,9 @@ montar as ondas. Evita até o commit extra.
 ## 🔁 Loop de execução
 
 1. Um brief por tarefa da onda
-2. **Todos os executores da onda numa única mensagem** — o único ponto onde o
+2. **Todos os desenvolvedores da onda numa única mensagem** — o único ponto onde o
    paralelismo acontece
-3. **Executor não commita.** Deixa na working tree e reporta os arquivos tocados
+3. **Desenvolvedor não commita.** Deixa na working tree e reporta os arquivos tocados
 4. Espere a onda inteira terminar
 5. **Você commita**, uma tarefa por commit, na ordem — capturando o `HEAD`
    **imediatamente antes de cada commit**. Capturar uma vez no início da onda é o
@@ -69,7 +69,7 @@ montar as ondas. Evita até o commit extra.
 
 ## 🧯 Válvula de escape
 
-Duas tarefas que genuinamente precisam do mesmo arquivo: isole cada executor em
+Duas tarefas que genuinamente precisam do mesmo arquivo: isole cada desenvolvedor em
 `isolation: "worktree"`. Commitar sozinho volta a ser seguro, porque não existe
 índice compartilhado.
 
@@ -77,5 +77,5 @@ Caro: disco e reinstalação de dependência por agente. Último recurso.
 
 ## 📌 O que isto não muda
 
-Só a orquestração. O contrato de cada executor e revisor continua idêntico, e o
+Só a orquestração. O contrato de cada desenvolvedor e revisor continua idêntico, e o
 passo de prova do fluxo continua obrigatório antes de qualquer commit.

@@ -20,10 +20,10 @@ em toda sessão, até quando não é usada.
 | 🧩 | [Anthropic Skills](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/13-anthropics-skills.md) | ✅ | `frontend-design`, `webapp-testing`, `skill-creator`, `mcp-builder`, docx/pdf/pptx/xlsx |
 | 🚦 | [Quality gates ESLint/Biome](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/06-eslint-biome-quality-gates.md) | ✅ | Skill `quality-gates`. A divisão ESLint + Biome fica de fora até um projeto pedir velocidade de lint |
 | 🪝 | [Hooks — boas práticas](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/10-hooks-best-practices.md) | ✅ | Aplicado: achou o bug do `null` no `aviso-contexto.py`. Regra em [🪝 Hooks](09-hooks.md) |
-| 🕸️ | [Graphify](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/07-graphify.md) | 🟢 | Grafo do repositório: "o que quebra se eu mudar isso" numa consulta. Paga-se em repo grande ou multi-repo — onde o `busca` hoje roda dezenas de grep |
+| 🕸️ | [Graphify](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/07-graphify.md) | 🟢 | Grafo do repositório: "o que quebra se eu mudar isso" numa consulta. Paga-se em repo grande ou multi-repo — onde o `explorador-codigo` hoje roda dezenas de grep |
 | 🔧 | [Chrome DevTools MCP](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/14-chrome-devtools-mcp.md) | 🟢 | Performance, rede e console ao vivo. Complementa o Claude in Chrome, que navega mas não perfila |
-| 🤖 | [agent-browser](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/11-agent-browser.md) | 🟡 | Navegador headless por árvore de acessibilidade. Bom para o `verificador` provar fluxo web sem depender do seu Chrome aberto |
-| 🦥 | [Ponytail](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/04-ponytail.md) | ✅ em teste | Escada "a solução mais simples que resolve". Combina com o `executor`, que tende a construir a mais. Instalado; reavaliar após uma semana |
+| 🤖 | [agent-browser](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/11-agent-browser.md) | 🟡 | Navegador headless por árvore de acessibilidade. Bom para o `analista-qa` provar fluxo web sem depender do seu Chrome aberto |
+| 🦥 | [Ponytail](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/04-ponytail.md) | ✅ em teste | Escada "a solução mais simples que resolve". Combina com o `desenvolvedor`, que tende a construir a mais. |
 | 🗣️ | [Caveman](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/05-caveman.md) | ⚪ | Redundante com o `cost-reducer` do `CLAUDE.md`. Duas regras de estilo brigando é pior que nenhuma |
 | 🗂️ | [Obsidian como memória](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/main/docs/tools/08-obsidian-memory.md) | ⚪ | Terceira camada de memória sobre `MEMORY.md` + `claude-mem`. Só se você já vive no Obsidian |
 | 🔇 | `pr-review-toolkit` (plugin oficial) | ✅ | `silent-failure-hunter` e `pr-test-analyzer` no passo 5. Declaram `model: inherit` — dispare no tier médio |
@@ -56,7 +56,7 @@ Dentro de uma sessão `claude`:
 ## 🧭 Como testar uma ferramenta 🟡
 
 1. Instale no **escopo do projeto**, não no global — config de um projeto em
-   escopo global vale para todos (ver o aviso em `~/Projetos/CLAUDE.md`).
+   escopo global vale para todos.
 2. Use por uma semana em trabalho real.
 3. Pergunta única: ela evitou um erro ou poupou uma volta que você consegue
    apontar? Se não, desinstale. Ferramenta que "parece útil" é custo fixo.

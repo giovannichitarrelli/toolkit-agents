@@ -1,6 +1,6 @@
 ---
 name: explorador-codigo
-description: Localiza código, arquivos, símbolos e padrões no repo — varredura ampla que exigiria ler muitos arquivos. Use SEMPRE no lugar de Explore e general-purpose quando a tarefa é "onde está X", "quais arquivos usam Y", "existe Z no projeto". Roda em Sonnet (barato). Só lê e reporta — não altera nada.
+description: Time Dev · Localiza código, arquivos, símbolos e padrões no repo — varredura ampla que exigiria ler muitos arquivos. Use SEMPRE no lugar de Explore e general-purpose quando a tarefa é "onde está X", "quais arquivos usam Y", "existe Z no projeto". Roda em Sonnet (barato). Só lê e reporta — não altera nada.
 model: sonnet
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 ---

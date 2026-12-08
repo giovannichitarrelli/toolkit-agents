@@ -9,7 +9,7 @@ O núcleo do toolkit. Tudo aqui serve ao fluxo planejar → executar → revisar
 |---|---|---|---|---|
 | ⭐ | [Superpowers](https://github.com/anthropics/claude-plugins-official) | plugin | Brainstorm, plano, TDD, debugging sistemático, review | ✅ |
 | 🌊 | `ondas-paralelas` | skill (daqui) | Plano em ondas com arquivos disjuntos | ✅ |
-| 🧪 | `provas-de-regressao` | skill (daqui) | A prova do verificador vira suíte | ✅ |
+| 🧪 | `provas-de-regressao` | skill (daqui) | A prova do analista-qa vira suíte | ✅ |
 | 🚦 | `quality-gates` | skill (daqui) | Teto de linhas, sem console, fronteira de camada | ✅ |
 | 🦥 | [Ponytail](https://github.com/DietrichGebert/ponytail) | plugin | Para na solução mais simples que resolve | ✅ em teste |
 | 🔇 | `pr-review-toolkit` | plugin | Caça falha silenciosa e teste fraco no review | ✅ |

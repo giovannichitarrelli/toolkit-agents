@@ -58,7 +58,7 @@ flowchart LR
 
 O `/watch` entra nas duas pontas: antes, para destrinchar a referência
 ("que ritmo de corte esse vídeo usa?"); depois, para o Claude **ver** o MP4 que
-renderizou em vez de presumir que ficou certo — é o `verificador` do vídeo.
+renderizou em vez de presumir que ficou certo — é o `analista-qa` do vídeo.
 
 A ordem importa: **narração antes da montagem.** A duração do áudio define o
 tempo de cada cena; montar primeiro e encaixar a voz depois vira retrabalho.

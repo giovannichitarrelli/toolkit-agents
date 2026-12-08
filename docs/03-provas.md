@@ -54,7 +54,7 @@ Antes de escrever "passou", confirme que não caiu em nenhuma:
 6. **Provar contra arquivo em vez do sistema** — migration antiga e tipo gerado
    mentem. Contrato se confere no catálogo do banco, nunca num `.sql` do repo.
 
-## 📋 A saída do verificador
+## 📋 A saída do analista-qa
 
 ```
 VEREDITO: PROVADO | PARCIAL | NÃO PROVADO
@@ -149,5 +149,5 @@ TDD deixa uma suíte que roda de novo, barata, a cada mudança — é a resposta
 para *manter* um bug corrigido. Mas a suíte que o TDD produz é de teste isolado
 com dependência falsa, e é exatamente onde os seis casos lá de cima ficam verdes.
 
-Os dois eixos não competem: **o verificador pega o bug na primeira vez, a suíte
+Os dois eixos não competem: **o analista-qa pega o bug na primeira vez, a suíte
 de provas impede que ele volte** — usando o mesmo teste que pegou.

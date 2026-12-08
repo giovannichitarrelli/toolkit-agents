@@ -12,20 +12,25 @@
 
 ## Time de agents
 
-**O modelo mais caro é só do `executor`.** Todo o resto — planejamento, review,
+**O modelo mais caro é só do `desenvolvedor`.** Todo o resto — planejamento, review,
 conselho, conteúdo — roda num tier intermediário. Busca roda no barato.
 
 | Agente | Tier | Quando |
 |---|---|---|
-| `planejador` | médio | Planeja feature/todo. Não escreve código |
-| `executor` | **alto** | Implementa a partir de plano aprovado. Único no tier alto |
-| `arquiteto-dados` | médio | Desenha e audita schema, migration, RLS, índice, view, RPC, grant. Entra **antes** do executor em tarefa que toque banco |
+| `arquiteto-software` | médio | Planeja feature/todo. Não escreve código |
+| `desenvolvedor` | **alto** | Implementa a partir de plano aprovado. Único no tier alto |
+| `arquiteto-dados` | médio | Desenha e audita schema, migration, RLS, índice, view, RPC, grant. Entra **antes** do desenvolvedor em tarefa que toque banco |
 | `revisor-codigo` | médio | Bug, furo de fluxo, drift de contrato, UI fora do design system, número hardcoded |
-| `revisor-seguranca` | médio | Audita antes de commit/deploy |
-| `verificador` | médio | **Executa** o fluxo e volta com prova. Não lê código: roda. Fecha a tarefa |
+| `revisor-seguranca` | médio | AppSec (OWASP/ASVS) antes de commit/deploy: IDOR, RLS por operação, grants, webhook, pagamento |
+| `analista-qa` | médio | **Executa** o fluxo e volta com prova. Não lê código: roda. Fecha a tarefa |
 | `engenheiro-infra` | médio | Capacidade e custo de infraestrutura. Entra antes de campanha/lançamento, em alerta de quota/memória e na revisão mensal. Qualidade primeiro; mede e recomenda com gatilho, não aplica |
-| `designer-ui` | médio | Spec de tela (tokens, estados, motion, acessibilidade) antes do executor |
+| `designer-ui` | médio | Spec de tela (tokens, estados, motion, acessibilidade) antes do desenvolvedor |
 | `explorador-codigo` | **barato** | Localiza código/arquivo/símbolo. Substitui `Explore` e `general-purpose` |
+| `red-team` | médio | Pentest com contas efêmeras. **Só sob pedido explícito**, nunca como passo do fluxo |
+
+**Porta de entrada = a skill líder `/dev`.** Subagente não chama subagente: por
+isso o time não tem agente-chefe, e sim uma skill que roda na sessão principal,
+decide o passo e despacha o especialista.
 
 ### Subagente de busca nunca no tier caro
 
@@ -67,15 +72,16 @@ Ideia com trade-off relevante → desafie antes.
 
 Toda feature nova ou tarefa não-trivial:
 
-1. **Planejar com `planejador`** → plano com **tabela de tarefas** (`Files:` +
+1. **Planejar com `arquiteto-software`** → plano com **tabela de tarefas** (`Files:` +
    `Depends-on:` + especialista) e **tabela de ondas**.
 2. Mostrar o plano, aguardar OK.
+   Cria ou muda tela? → **`designer-ui`** entrega a spec antes do desenvolvedor.
 3. Tocou banco (tabela, coluna, policy, view, RPC, trigger, grant)? →
-   **`arquiteto-dados`** desenha e devolve o SQL **antes** de o executor
+   **`arquiteto-dados`** desenha e devolve o SQL **antes** de o desenvolvedor
    escrever o código que consome.
-4. **Executar com `executor`** a partir do plano aprovado.
+4. **Executar com `desenvolvedor`** a partir do plano aprovado.
    Plano com 2+ tarefas independentes → skill **`ondas-paralelas`**: despacha a
-   onda numa mensagem só, executor **não commita**, a sessão principal commita
+   onda numa mensagem só, desenvolvedor **não commita**, a sessão principal commita
    serialmente depois.
 5. **Revisar com `revisor-codigo`**. Tocou auth/webhook/env/pagamento/RLS →
    **`revisor-seguranca`** em paralelo. Tocou SQL/migration →
@@ -83,7 +89,7 @@ Toda feature nova ou tarefa não-trivial:
    Diff com tratamento de erro, fallback ou `catch` → **`silent-failure-hunter`**
    (plugin `pr-review-toolkit`) em paralelo; mudou teste → **`pr-test-analyzer`**.
    Os dois declaram `model: inherit` — dispare com o modelo do tier médio.
-6. **Provar com `verificador`** — executa o fluxo real e volta com evidência.
+6. **Provar com `analista-qa`** — executa o fluxo real e volta com evidência.
    Uma vez, no fim de todas as ondas — nunca por onda.
    Ele roda `./provas/rodar.sh` **antes** de provar a tarefa nova (prova antiga
    falhando = regressão, bloqueia igual) e **grava** a prova nova em `provas/`
@@ -91,7 +97,7 @@ Toda feature nova ou tarefa não-trivial:
 7. Só com **PROVADO** e **sem regressão** a tarefa fecha e o commit é proposto.
 
 Bug isolado → `systematic-debugging` direto, e ainda assim passa pelo
-`verificador` (bug corrigido sem o fluxo rodado é bug que volta).
+`analista-qa` (bug corrigido sem o fluxo rodado é bug que volta).
 Ajuste trivial → executa direto.
 
 ### O passo 6 não é opcional
@@ -102,7 +108,7 @@ coluna matando `upsert`, PostgREST cortando em 1000, ausência virando zero na
 tela, gate que só existe no cliente. **Tudo isso passa por code review e fica
 verde em teste unitário.** Só cai quando alguém executa como usuário real.
 
-Por isso o `verificador` prova com JWT de usuário, nunca com a chave de serviço
+Por isso o `analista-qa` prova com JWT de usuário, nunca com a chave de serviço
 — ela fura RLS e faz todo teste passar. `PARCIAL` ou `NÃO PROVADO` bloqueiam o
 commit.
 
@@ -126,7 +132,7 @@ commit.
 5. Copy em **[PLACEHOLDER: idioma]**. Commit após cada ação de código relevante
    (propor → OK → executar).
 6. **Não declarar "pronto" sem evidência** (build/test/lint rodado, output
-   real). Quem declara pronto é o `verificador`, e só com o fluxo executado.
+   real). Quem declara pronto é o `analista-qa`, e só com o fluxo executado.
 
 ---
 

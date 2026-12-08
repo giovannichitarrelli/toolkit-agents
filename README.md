@@ -48,12 +48,12 @@ essa evidência, a tarefa não fecha.
 Três coisas que a maioria das coleções não tem:
 
 > [!IMPORTANT]
-> **🧪 1. Prova de execução, não de leitura.** O `verificador` roda o sistema
+> **🧪 1. Prova de execução, não de leitura.** O `analista-qa` roda o sistema
 > com JWT de usuário real — nunca com chave de serviço, que fura RLS e faz todo
 > teste passar. Se não rodou, o veredito é NÃO PROVADO, e isso bloqueia o commit.
 >
 > **🔁 2. A prova vira suíte.** A skill `provas-de-regressao` grava o que o
-> verificador executou em `provas/` e roda a suíte inteira antes de provar
+> analista-qa executou em `provas/` e roda a suíte inteira antes de provar
 > qualquer coisa nova.
 >
 > **💸 3. Custo como restrição de projeto.** Tier de modelo por agente. Busca no
@@ -85,10 +85,10 @@ sessão. Passo a passo em [📦 Instalação](docs/01-instalacao.md).
 
 | Preciso de… | Comece por |
 |---|---|
-| 🆕 Feature nova | `planejador` → [fluxo](docs/02-fluxo.md) |
-| 🐛 Consertar bug | `systematic-debugging` → `verificador` |
+| 🆕 Feature nova | `arquiteto-software` → [fluxo](docs/02-fluxo.md) |
+| 🐛 Consertar bug | `systematic-debugging` → `analista-qa` |
 | 🗄️ Tabela, RLS, RPC | `arquiteto-dados` **antes** do código |
-| 🚀 Publicar | `revisor-seguranca` + `verificador` |
+| 🚀 Publicar | `revisor-seguranca` + `analista-qa` |
 | 🧬 Identidade visual | prompt [`06-extrair-design-system`](prompts/06-extrair-design-system.md) |
 | 🖥️ Tela ou landing | [🎨 Design e UI](docs/nichos/design-ui.md) |
 | 🎬 Vídeo | [🎬 Vídeo](docs/nichos/video.md) |
@@ -105,10 +105,11 @@ Tabela completa em [🧭 Nichos](docs/nichos/README.md#-preciso-de--faça-isto).
 
 ```mermaid
 flowchart LR
-    P["📝 Planejar<br/>planejador"] --> D["🗄️ Dados<br/>arquiteto-dados"]
-    D --> E["🛠️ Executar<br/>executor · ondas"]
-    E --> R["🔍 Revisar<br/>revisor-codigo + segurança"]
-    R --> V["🧪 Provar<br/>verificador"]
+    P["📝 Planejar<br/>arquiteto-software"] --> DS["🎨 Design<br/>designer-ui"]
+    DS --> D["🗄️ Dados<br/>arquiteto-dados"]
+    D --> E["🛠️ Executar<br/>desenvolvedor · ondas"]
+    E --> R["🔍 Revisar em paralelo<br/>revisor-codigo + revisor-seguranca"]
+    R --> V["🧪 Provar<br/>analista-qa"]
     V --> C["✅ Commit"]
 
     SP(("⭐ Superpowers"))
@@ -125,23 +126,42 @@ flowchart LR
     G -. gates toda noite .-> C
 ```
 
-O passo 🗄️ só entra quando a tarefa toca banco. O 🧪 nunca é opcional —
+Quem conduz é a skill líder **`/dev`**: você digita `/dev <o que quer>` e a
+sessão principal chama cada especialista na hora certa.
+
+O 🎨 só entra quando a tarefa cria ou muda tela; o 🗄️, quando toca banco. A
+revisão de segurança roda junto com a de código quando o diff toca auth, webhook,
+env, pagamento ou RLS. O 🧪 nunca é opcional —
 [por quê](docs/02-fluxo.md).
 
 ## <a id="o-time"></a>🧑‍🤝‍🧑 O time
 
+> [!IMPORTANT]
+> **Subagente não chama subagente.** No Claude Code, um agente despachado não
+> consegue despachar outro. Por isso o time não tem um "agente-chefe": tem uma
+> **skill líder** (`skills/dev/`) que roda na sessão principal, decide o passo e
+> chama o especialista certo.
+
+**Time Dev** — liderado pela skill `/dev`:
+
 | | Agente | Tier | Quando |
 |---|---|---|---|
-| 📝 | `planejador` | médio | Planeja antes de qualquer código. Tabela de tarefas e de ondas |
-| 🛠️ | `executor` | **alto** | Implementa a partir de plano aprovado. O único no tier alto |
-| 🗄️ | `arquiteto-dados` | médio | Schema, migration, RLS, índice, view, RPC, grant — **antes** do executor |
-| 🔍 | `revisor-codigo` | médio | Bug, furo de fluxo, drift de contrato, hardcode |
-| 🛡️ | `revisor-seguranca` | médio | Auditoria antes de publicar |
-| 🧪 | `verificador` | médio | **Executa** o fluxo e volta com prova. Fecha a tarefa |
-| 🎨 | `designer-ui` | médio | Spec de tela antes do executor: tokens, estados, motion, acessibilidade, referência real (21st.dev) |
-| 🏗️ | `engenheiro-infra` | médio | Capacidade e custo: memória, CPU, quotas, plano × config, pico, teste de carga. Recomenda com gatilho, qualidade primeiro |
-| 🔎 | `especialista-seo` | médio | SEO e otimização para assistentes de IA |
 | 🐕 | `explorador-codigo` | **barato** | Localiza código. Substitui `Explore` e `general-purpose` |
+| 📝 | `arquiteto-software` | médio | Planeja antes de qualquer código (e escreve PRD). Tabela de tarefas e de ondas |
+| 🗄️ | `arquiteto-dados` | médio | Schema, migration, RLS, índice, view, RPC, grant — **antes** do desenvolvedor |
+| 🛠️ | `desenvolvedor` | **alto** | Implementa a partir de plano aprovado. O único no tier alto |
+| 🔍 | `revisor-codigo` | médio | Bug, furo de fluxo, drift de contrato, hardcode |
+| 🛡️ | `revisor-seguranca` | médio | AppSec com OWASP/ASVS: IDOR, RLS por operação, SECURITY DEFINER, grants, webhook, CORS, SSRF, prompt injection, pagamento |
+| 🏗️ | `engenheiro-infra` | médio | Capacidade e custo: memória, CPU, quotas, plano × config, pico, teste de carga |
+| 🧪 | `analista-qa` | médio | **Executa** o fluxo e volta com prova. Fecha a tarefa |
+| 🏴‍☠️ | `red-team` | médio | Pentest de verdade com contas efêmeras. **Só sob pedido explícito**, nunca no fluxo |
+
+**De apoio** (entram no fluxo quando o assunto pede):
+
+| | Agente | Tier | Quando |
+|---|---|---|---|
+| 🎨 | `designer-ui` | médio | Spec de tela antes do desenvolvedor: tokens, estados, motion, acessibilidade, referência real (21st.dev) |
+| 🔎 | `especialista-seo` | médio | SEO e otimização para assistentes de IA |
 
 > [!TIP]
 > Adapte o elenco aos **seus** domínios. Agente para domínio que você não tem é
@@ -151,8 +171,9 @@ O passo 🗄️ só entra quando a tarefa toca banco. O 🧪 nunca é opcional �
 
 | | Skill | O que faz |
 |---|---|---|
+| 🧭 | `dev` | Skill líder do time Dev: `/dev` conduz planejar → design → dados → executar → revisar → provar |
 | 🌊 | `ondas-paralelas` | Plano em ondas: `Files:`/`Depends-on:`, arquivos disjuntos, e **implementador nunca commita** |
-| 🧪 | `provas-de-regressao` | A prova do verificador vira script re-rodável; pega regressão antes de provar coisa nova |
+| 🧪 | `provas-de-regressao` | A prova do analista-qa vira script re-rodável; pega regressão antes de provar coisa nova |
 | 🚦 | `quality-gates` | Gates de lint com severidade decidida pela contagem real de violações |
 
 ## <a id="o-guarda-noturna"></a>🌙 O guarda noturna
@@ -198,7 +219,7 @@ quando usar cada peça, instalação e um prompt para começar.
 
 | | Doc | |
 |---|---|---|
-| 🧪 | [Provas de execução](docs/03-provas.md) | O verificador e a suíte de regressão |
+| 🧪 | [Provas de execução](docs/03-provas.md) | O analista-qa e a suíte de regressão |
 | 🌊 | [Ondas paralelas](docs/04-ondas.md) | Quando paralelizar é seguro, e quando é despesa |
 | 💸 | [Custo](docs/05-custo.md) | Tier por agente, contexto como custo, proxy de tokens |
 | 🌙 | [Guarda noturna](docs/06-guarda-noturna.md) | O worker que não gasta token |

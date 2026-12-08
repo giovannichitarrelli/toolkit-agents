@@ -1,11 +1,11 @@
 ---
 name: ondas-paralelas
-description: Executa um plano aprovado disparando subagentes em ondas paralelas com segurança. Use quando um plano tem 2+ tarefas e pelo menos duas parecem independentes entre si — antes de despachar qualquer executor. Define marcação Files/Depends-on, formação de ondas, e a regra de que implementador nunca commita. Ative também quando quem pediu pedir para "rodar em paralelo", "acelerar o plano" ou "disparar vários agentes".
+description: Executa um plano aprovado disparando subagentes em ondas paralelas com segurança. Use quando um plano tem 2+ tarefas e pelo menos duas parecem independentes entre si — antes de despachar qualquer desenvolvedor. Define marcação Files/Depends-on, formação de ondas, e a regra de que implementador nunca commita. Ative também quando quem pediu pedir para "rodar em paralelo", "acelerar o plano" ou "disparar vários agentes".
 ---
 
 # Ondas paralelas
 
-Despacho serial (um executor, uma tarefa, um commit) é seguro e lento. Despachar tudo de uma vez é rápido e quebra de duas formas: dois agentes editam o mesmo arquivo e um sobrescreve o outro; dois agentes disputam o `git commit`.
+Despacho serial (um desenvolvedor, uma tarefa, um commit) é seguro e lento. Despachar tudo de uma vez é rápido e quebra de duas formas: dois agentes editam o mesmo arquivo e um sobrescreve o outro; dois agentes disputam o `git commit`.
 
 Esta skill remove as duas causas **estruturalmente** — não por disciplina.
 
@@ -39,18 +39,18 @@ Mostre a tabela de ondas antes de executar:
 ## 3. Loop de execução por onda
 
 1. Escreva um brief por tarefa da onda (objetivo, `Files:`, critério de pronto).
-2. Despache **todos os executores da onda numa única mensagem**. É o único ponto onde o paralelismo acontece.
-3. **Executor não commita.** Deixa a mudança na working tree e reporta quais arquivos tocou.
+2. Despache **todos os desenvolvedores da onda numa única mensagem**. É o único ponto onde o paralelismo acontece.
+3. **Desenvolvedor não commita.** Deixa a mudança na working tree e reporta quais arquivos tocou.
 4. Espere a onda inteira terminar.
 5. **Você commita**, uma tarefa por commit, na ordem da onda — capturando o `HEAD` atual **imediatamente antes de cada commit**. Capturar o HEAD uma vez no início da onda é o erro clássico: depois do primeiro commit ele já está velho.
    Commit só com autorização de quem pediu, como sempre.
 6. Despache os revisores da onda juntos — seguro porque review é só leitura, cada um no range de commit da própria tarefa.
 7. **Um** registro de progresso por onda, nunca um por tarefa. Dois agentes escrevendo no mesmo log é a mesma classe de bug que dois agentes disputando commit.
-8. `verificador` roda **no fim de todas as ondas**, sobre o fluxo completo — nunca por onda.
+8. `analista-qa` roda **no fim de todas as ondas**, sobre o fluxo completo — nunca por onda.
 
 ## 4. Válvula de escape
 
-Duas tarefas que genuinamente não dão para separar (precisam do mesmo arquivo) e dividir mais destruiria o sentido de paralelizar: isole cada executor em `isolation: "worktree"`. Aí commitar sozinho volta a ser seguro, porque não existe índice compartilhado.
+Duas tarefas que genuinamente não dão para separar (precisam do mesmo arquivo) e dividir mais destruiria o sentido de paralelizar: isole cada desenvolvedor em `isolation: "worktree"`. Aí commitar sozinho volta a ser seguro, porque não existe índice compartilhado.
 
 Caro: disco e reinstalação de dependência por agente. Último recurso, nunca o padrão.
 
@@ -72,4 +72,4 @@ Anti-padrões (não decomponha assim):
 
 ## 6. O que isto NÃO muda
 
-Só a orquestração. O contrato de cada executor e revisor continua idêntico: ler antes de editar, parar e reportar se o plano estiver errado, autorrevisar antes de reportar, status explícito no fim. E o passo 5 do workflow global (`verificador` com prova real) continua obrigatório antes de qualquer commit.
+Só a orquestração. O contrato de cada desenvolvedor e revisor continua idêntico: ler antes de editar, parar e reportar se o plano estiver errado, autorrevisar antes de reportar, status explícito no fim. E o passo 6 do workflow global (`analista-qa` com prova real) continua obrigatório antes de qualquer commit.

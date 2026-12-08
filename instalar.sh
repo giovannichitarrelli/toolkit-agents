@@ -23,7 +23,13 @@ fi
 carimbo=$(date +%Y%m%d-%H%M%S)
 BACKUP="$DESTINO/backups/toolkit-$carimbo"
 
-novos=(); substituidos=()
+novos=(); substituidos=(); obsoletos=()
+
+# Nomes antigos do time Dev (renomeados). Se estiverem instalados, viram
+# agentes duplicados com regra velha — vão para o backup.
+for antigo in executor planejador verificador; do
+  [ -e "$DESTINO/agents/$antigo.md" ] && obsoletos+=("agents/$antigo.md")
+done
 
 _planejar() { # _planejar <origem> <destino-relativo>
   local origem="$1" rel="$2"
@@ -53,7 +59,11 @@ if [ ${#substituidos[@]} -gt 0 ]; then
   echo "SUBSTITUÍDOS (${#substituidos[@]}) — o atual vai para o backup:"
   printf '  ~ %s\n' ${substituidos[@]+"${substituidos[@]}"}
 fi
-if [ ${#novos[@]} -eq 0 ] && [ ${#substituidos[@]} -eq 0 ]; then
+if [ ${#obsoletos[@]} -gt 0 ]; then
+  echo "OBSOLETOS (${#obsoletos[@]}) — nome antigo, saem para o backup:"
+  printf '  - %s\n' ${obsoletos[@]+"${obsoletos[@]}"}
+fi
+if [ ${#novos[@]} -eq 0 ] && [ ${#substituidos[@]} -eq 0 ] && [ ${#obsoletos[@]} -eq 0 ]; then
   echo "nada a fazer — já está tudo igual."
   exit 0
 fi
@@ -67,7 +77,11 @@ fi
 mkdir -p "$BACKUP"
 for rel in ${substituidos[@]+"${substituidos[@]}"}; do
   mkdir -p "$BACKUP/$(dirname "$rel")"
-  cp -R "$DESTINO/$rel" "$BACKUP/$rel"
+  cp -R "$DESTINO/$rel" "$BACKUP/$rel" || { echo "backup falhou: $rel — nada foi instalado" >&2; exit 1; }
+done
+for rel in ${obsoletos[@]+"${obsoletos[@]}"}; do
+  mkdir -p "$BACKUP/$(dirname "$rel")"
+  mv "$DESTINO/$rel" "$BACKUP/$rel" || { echo "backup falhou: $rel — nada foi instalado" >&2; exit 1; }
 done
 
 mkdir -p "$DESTINO/agents" "$DESTINO/skills"
@@ -81,8 +95,20 @@ find "$DESTINO/skills" -name "*.sh" -exec chmod +x {} \; 2>/dev/null
 
 echo ""
 echo "instalado."
-[ ${#substituidos[@]} -gt 0 ] && echo "backup do que foi substituído: $BACKUP"
+[ $((${#substituidos[@]} + ${#obsoletos[@]})) -gt 0 ] && echo "backup do que foi substituído ou removido: $BACKUP"
 cat <<'FIM'
+
+Time Dev (quem conduz é a skill líder /dev — subagente não chama subagente,
+então a sessão principal lidera e despacha):
+
+  explorador-codigo · arquiteto-software · arquiteto-dados · desenvolvedor
+  revisor-codigo · revisor-seguranca · engenheiro-infra · analista-qa
+  red-team (só sob pedido)       apoio: designer-ui · especialista-seo
+
+Fluxo de feature: planejar (arquiteto-software) → design se há tela
+(designer-ui) → dados se toca banco (arquiteto-dados) → executar
+(desenvolvedor) → revisar em paralelo (revisor-codigo + revisor-seguranca)
+→ provar (analista-qa). Sem PROVADO, não fecha.
 
 Falta a parte que NÃO é copiada automaticamente — leia e adapte à mão:
 
